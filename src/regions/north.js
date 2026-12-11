@@ -63,7 +63,7 @@ function kota(k,x,z,s=1){for(let i=0;i<12;i++){const a=i/12*6.283;strut(k,dark()
 function aurora(scene,seed=1){
   const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,uniforms:{t:{value:0}},
     vertexShader:`uniform float t;varying vec2 u;void main(){u=uv;vec3 p=position;p.z+=sin(p.x*.035+t*.25)*18.+sin(p.x*.09-t*.4)*5.;p.y+=sin(p.x*.02+t*.18)*9.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-    fragmentShader:`uniform float t;varying vec2 u;void main(){float band=.55+.45*sin(u.x*70.+sin(u.x*23.+t*.7)*3.);float a=smoothstep(0.,.12,u.y)*pow(1.-u.y,1.7)*smoothstep(0.,.18,u.x)*smoothstep(1.,.82,u.x)*(.45+.55*band);
+    fragmentShader:`uniform float t;varying vec2 u;void main(){float band=.55+.45*sin(u.x*70.+sin(u.x*23.+t*.7)*3.);float a=smoothstep(0.,.12,u.y)*pow(max(1.-u.y,0.),1.7)*smoothstep(0.,.18,u.x)*(1.-smoothstep(.82,1.,u.x))*(.45+.55*band);
       vec3 c=mix(vec3(.15,1.,.55),vec3(.45,.25,.9),smoothstep(.2,.85,u.y));gl_FragColor=vec4(c,a*.85);
       #include <colorspace_fragment>
     }`});
