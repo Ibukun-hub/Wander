@@ -1,0 +1,9 @@
+*.py
+*.mjs
+!build.mjs
+!serve.mjs
+BRIEF.md
+dist
+dist-web
+node_modules
+.env*
