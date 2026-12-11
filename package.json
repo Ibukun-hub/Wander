@@ -1,0 +1,28 @@
+{
+  "name": "wander",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An explorable 3D travel world",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs --web",
+    "build:single": "node build.mjs",
+    "preview": "node serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
